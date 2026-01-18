@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width: 1000px; margin: 40px auto; padding: 0 20px;">
+    <div class="vfs-card">
+        <h2 style="color: var(--vfs-blue);">
+            {% if is_academic %}Technical IT Logbook{% else %}Strategic Development Roadmap{% endif %}
+        </h2>
+        <p>Tracking technical milestones and infrastructure deployment phases.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>PHASE</th>
+                    <th>MILESTONES & TECHNICAL ACHIEVEMENTS</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>WEEKS 1-4</td><td>Backend Architecture: Environment setup, Flask routing, and Vercel cloud deployment.</td></tr>
+                <tr><td>WEEKS 5-8</td><td>Data Integration: Connecting AirLabs Aviation API and NewsAPI services.</td></tr>
+                <tr><td>WEEKS 9-12</td><td>UI/UX Overhaul: Implementing VFS-inspired corporate portal design and mobile responsiveness.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

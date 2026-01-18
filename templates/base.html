@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <title>TheInteligenceHub | Portal</title>
+    <style>
+        :root { --vfs-blue: #1e3a8a; --vfs-orange: #f97316; --vfs-grey: #f3f4f6; }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: var(--vfs-grey); color: #333; }
+        header { background: white; border-bottom: 4px solid var(--vfs-orange); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .logo { color: var(--vfs-blue); font-size: 1.4rem; font-weight: 800; text-decoration: none; }
+        nav a { color: var(--vfs-blue); text-decoration: none; font-weight: 600; margin-left: 20px; font-size: 0.9rem; }
+        .hero { background: linear-gradient(rgba(30,58,138,0.9), rgba(30,58,138,0.9)), url('https://images.unsplash.com/photo-1436491865332-7a61a109c0f3?w=1200'); background-size: cover; color: white; padding: 50px 5%; text-align: center; }
+        .vfs-card { background: white; padding: 25px; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-bottom: 20px; border-top: 3px solid var(--vfs-blue); }
+        .btn { background: var(--vfs-orange); color: white; padding: 12px 20px; border: none; border-radius: 3px; cursor: pointer; text-decoration: none; font-weight: bold; display: inline-block; font-size: 0.8rem; }
+        footer { background: var(--vfs-blue); color: white; padding: 30px 5%; text-align: center; font-size: 0.8rem; }
+        table { width: 100%; border-collapse: collapse; background: white; margin-top: 20px; }
+        th { background: var(--vfs-blue); color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+    {% if is_academic %}
+    <div style="background: #000; color: #fff; padding: 5px; font-size: 10px; text-align: center;">
+        OFFICIAL NOUN ACADEMIC NODE | MATRIC: {{ matric }} | CENTRE: {{ centre }}
+    </div>
+    {% endif %}
+    <header>
+        <a href="/" class="logo">THEINTELIGENCEHUB</a>
+        <nav>
+            <a href="/">HOME</a>
+            <a href="/aviation">AVIATION</a>
+            <a href="/logbook">{% if is_academic %}LOGBOOK{% else %}ROADMAP{% endif %}</a>
+            <a href="/rewards">REWARDS</a>
+        </nav>
+    </header>
+    {% block content %}{% endblock %}
+    <footer>
+        <div id="qrcode" style="display: flex; justify-content: center; margin-bottom: 15px; background: white; padding: 10px; width: 120px; margin: 0 auto 15px;"></div>
+        <p>WEB3 WALLET: {{ wallet }}</p>
+        <p><a href="/contact" style="color:white">Partnerships</a> | <a href="/privacy" style="color:white">Legal</a> | <a href="/admin" style="color:white">Admin</a></p>
+        <hr style="opacity:0.2">
+        <p>© 2026 THEINTELIGENCEHUB GLOBAL SERVICES</p>
+    </footer>
+    <script>new QRCode(document.getElementById("qrcode"), { text: "ethereum:{{ wallet }}", width: 120, height: 120 });</script>
+</body>
+</html>

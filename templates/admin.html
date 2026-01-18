@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width: 1000px; margin: 40px auto; padding: 0 20px;">
+    <div class="vfs-card">
+        <h2 style="color: var(--vfs-blue); border-bottom: 2px solid var(--vfs-grey); padding-bottom: 10px;">
+            Founder Analytics Dashboard
+        </h2>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+            <div style="background: var(--vfs-grey); padding: 20px; border-radius: 4px; text-align: center;">
+                <span style="font-size: 0.8rem; color: #666; font-weight: bold;">TOTAL PORTAL VISITS</span>
+                <h1 style="margin: 10px 0; color: var(--vfs-blue);">{{ visits }}</h1>
+            </div>
+            <div style="background: var(--vfs-grey); padding: 20px; border-radius: 4px; text-align: center;">
+                <span style="font-size: 0.8rem; color: #666; font-weight: bold;">SYSTEM STABILITY</span>
+                <h1 style="margin: 10px 0; color: #10b981;">99.9%</h1>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <h4 style="margin-bottom: 10px; color: var(--vfs-blue);">Business Registration Milestone</h4>
+            <div style="background: #eee; height: 25px; border-radius: 12px; overflow: hidden; border: 1px solid #ddd;">
+                <div style="background: var(--vfs-orange); width: {{ percent }}%; height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.7rem; font-weight: bold;">
+                    {{ percent }}% COMPLETE
+                </div>
+            </div>
+            <p style="font-size: 0.8rem; color: #666; margin-top: 10px;">
+                *Tracking progress toward formal incorporation and government data licensing.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

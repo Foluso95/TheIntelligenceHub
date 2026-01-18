@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width: 800px; margin: 40px auto; padding: 0 20px;">
+    <div class="vfs-card">
+        <h2 style="color: var(--vfs-blue);">Partnership Inquiry</h2>
+        <p>Contact our global services team for B2B data synchronization.</p>
+        <form action="mailto:partnerships@theinteligencehub.com" method="post" enctype="text/plain">
+            <label style="display:block; font-weight:bold; margin:15px 0 5px;">Organization Name:</label>
+            <input type="text" name="Org" required style="width:100%; padding:10px; border:1px solid #ccc;">
+
+            <label style="display:block; font-weight:bold; margin:15px 0 5px;">Sector:</label>
+            <select name="Sector" style="width:100%; padding:10px; border:1px solid #ccc;">
+                <option>Aviation Authority</option>
+                <option>Hospitality Group</option>
+                <option>Academic Research</option>
+            </select>
+
+            <label style="display:block; font-weight:bold; margin:15px 0 5px;">Message:</label>
+            <textarea name="Msg" rows="5" style="width:100%; padding:10px; border:1px solid #ccc;"></textarea>
+
+            <button type="submit" class="btn" style="width:100%; margin-top:20px; font-size:1rem;">SUBMIT APPLICATION</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
